@@ -38,7 +38,6 @@ $g = [System.Drawing.Graphics]::FromImage($bmp)
 $g.SmoothingMode = [System.Drawing.Drawing2D.SmoothingMode]::AntiAlias
 $g.Clear([System.Drawing.Color]::FromArgb(8,11,19))
 $bg = New-Object System.Drawing.Drawing2D.LinearGradientBrush((New-Object System.Drawing.Rectangle(0,0,256,256)),[System.Drawing.Color]::FromArgb(139,92,246),[System.Drawing.Color]::FromArgb(49,46,129),45)
-$g.FillRoundedRectangle
 $g.FillRectangle($bg,8,8,240,240)
 $pen = New-Object System.Drawing.Pen([System.Drawing.Color]::FromArgb(196,181,253),5)
 $g.DrawRectangle($pen,8,8,240,240)

@@ -36,13 +36,23 @@
           ]
         }
       ],
-      "artifactName": "EON-DCS-Control-Setup-${version}.${ext}"
+      "artifactName": "EON-DCS-Control-Setup-${version}.${ext}",
+      "icon": "assets/eon-icon.ico"
     },
     "nsis": {
       "oneClick": false,
+      "perMachine": false,
       "allowToChangeInstallationDirectory": true,
       "createDesktopShortcut": true,
-      "createStartMenuShortcut": true
+      "createStartMenuShortcut": true,
+      "installerHeader": "assets/installer-header.bmp",
+      "installerSidebar": "assets/installer-sidebar.bmp",
+      "uninstallerSidebar": "assets/installer-sidebar.bmp",
+      "installerLanguages": [
+        "en_US"
+      ],
+      "language": "1033",
+      "displayLanguageSelector": false
     }
   }
 }

@@ -18,6 +18,9 @@ jobs:
           node-version: 22
       - name: Install dependencies
         run: npm install
+      - name: Generate EON installer branding
+        shell: pwsh
+        run: ./scripts/create-branding.ps1
       - name: Build Windows installer
         run: npm run build
       - name: Upload installer artifact

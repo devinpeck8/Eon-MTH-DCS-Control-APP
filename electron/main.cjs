@@ -27,7 +27,7 @@ app.on('window-all-closed', () => { if (process.platform !== 'darwin') app.quit(
 
 ipcMain.handle('serial:list', async () => {
   const ports = await SerialPort.list();
-  return ports.map(p => ({ path: p.path, manufacturer: p.manufacturer || '', serialNumber: p.serialNumber || '', vendorId: p.vendorId || '', productId: p.productId ||' }));
+  return ports.map(p => ({ path: p.path, manufacturer: p.manufacturer || '', serialNumber: p.serialNumber || '', vendorId: p.vendorId || '', productId: p.productId || '' }));
 });
 ipcMain.handle('serial:connect', async (_event, config) => {
   if (port?.isOpen) return { ok: false, error: 'A serial port is already open.' };

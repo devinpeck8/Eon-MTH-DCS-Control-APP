@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; script-src 'self';"><title>EON DCS Control</title><link rel="stylesheet" href="styles.css"></head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <div class="brand"><div class="brandmark">E</div><div><b>EON</b><small>DCS CONTROL</small></div></div>
+    <div class="nav-label">CONTROL CENTER</div>
+    <button class="nav active">▦ <span>Dashboard</span></button><button class="nav" id="navRoster">🚂 <span>Locomotives</span></button><button class="nav" id="navLashups">⇄ <span>Lash-ups</span></button><button class="nav" id="navConnection">⌁ <span>Connection</span></button>
+    <div class="sidebar-bottom"><div class="status-dot"></div><span id="sideStatus">Hardware disconnected</span><small>VERSION 0.1.0</small></div>
+  </aside>
+  <main>
+    <header><div><div class="eyebrow">MODEL RAILROAD COMMAND</div><h1>Control Dashboard</h1></div><div class="header-right"><span class="pill" id="connectionPill">● OFFLINE</span><span class="avatar">E</span></div></header>
+    <section class="connection-card">
+      <div class="card-icon">⌁</div><div class="connection-copy"><b>DCS Interface</b><span id="connectionText">Connect your MTH TIU to begin. COM port detection is available.</span></div>
+      <button class="secondary" id="refreshPorts">↻ Scan ports</button>
+      <select id="portSelect"><option value="">Select COM port</option></select>
+      <select id="baudSelect"><option value="4800">4800 baud</option><option value="9600" selected>9600 baud</option><option value="19200">19200 baud</option><option value="38400">38400 baud</option></select>
+      <button class="primary" id="connectBtn">Connect</button>
+    </section>
+    <div class="section-head"><div><div class="eyebrow">YOUR FLEET</div><h2>Locomotive throttle</h2></div><button class="secondary" id="addLoco">＋ Add locomotive</button></div>
+    <section class="locos" id="locos">
+      <article class="loco-card"><div class="loco-top"><div class="loco-photo">🚂</div><div class="loco-info"><b>My first locomotive</b><span>Address <strong>1</strong> · MTH DCS</span></div><span class="tag">STANDBY</span></div><div class="speed-row"><span>SPEED</span><b id="speedValue">0</b><small>MPH*</small></div><input class="speed" type="range" min="0" max="100" value="0" disabled><div class="throttle-actions"><button disabled>◀ Reverse</button><button disabled>▶ Forward</button><button disabled>Ⅱ Stop</button></div><div class="functions"><button disabled>🔔 Bell</button><button disabled>📯 Horn</button><button disabled>💡 Lights</button><button disabled>☁ Smoke</button></div><p class="muted">Controls unlock after a verified DCS command adapter is installed.</p></article>
+      <article class="empty-card"><div class="empty-icon">＋</div><b>Add another engine</b><span>Build your fleet and create lash-ups.</span><button class="secondary" id="addLoco2">Add locomotive</button></article>
+    </section>
+    <div class="bottom-grid">
+      <section class="panel"><div class="panel-head"><div><div class="eyebrow">MULTI-UNIT CONTROL</div><h3>Lash-ups</h3></div><button class="secondary" id="createLashup">＋ Create</button></div><p class="muted">Group locomotives together for coordinated operation. Lash-up command transmission remains locked until the DCS protocol is verified.</p><div id="lashupList" class="log-empty">No lash-ups created yet.</div></section>
+      <section class="panel"><div class="panel-head"><div><div class="eyebrow">LIVE DIAGNOSTICS</div><h3>Connection monitor</h3></div><span class="tag">SERIAL</span></div><div id="log" class="log"><div class="log-line"><i></i> EON initialized. Waiting for hardware.</div></div></section>
+    </div>
+    <footer> EON DCS CONTROL <span> · *Speed display is a throttle scale, not measured scale MPH.</span><span class="warning"> DCS transmit disabled pending verified TIU protocol.</span></footer>
+  </main>
+</div>
+<script src="renderer.js"></script>
+</body></html>
